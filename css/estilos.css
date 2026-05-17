@@ -1,0 +1,200 @@
+/* ==========================================================================
+   1. RESETEO Y CONFIGURACIÓN DEL BOX MODEL (Clase 4)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* El tamaño total incluye bordes y paddings */
+}
+
+html {
+    font-size: 100%; /* Base estándar: 1rem = 16px */
+}
+
+body {
+    /* Aplicación de la tipografía Google Font Arvo */
+    font-family: 'Arvo', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1c1c1c;
+    
+    /* Imagen de fondo oficial entregada en el examen */
+    background-image: url('../img/fondo.png');
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* ==========================================================================
+   2. BLOQUE CONTENEDOR PRINCIPAL (Requisito Técnico)
+   ========================================================================== */
+.contenedor-principal {
+    max-width: 980px;  /* Ancho máximo estricto en píxeles */
+    width: 92%;        /* Ancho elástico en porcentaje para adaptabilidad */
+    margin: 2.5rem auto; /* Centra horizontalmente y da margen arriba/abajo */
+    background-color: rgba(255, 255, 255, 0.94); /* Fondo para óptima legibilidad */
+    padding: 2.5rem;    /* Espaciado interno en unidades rem */
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   3. TIPOGRAFÍAS Y ELEMENTOS DE TEXTO
+   ========================================================================== */
+h1, h2, h3 {
+    font-family: 'Arvo', serif;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.6rem; }
+h2 { font-size: 1.75rem; margin-top: 2rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.3rem; }
+h3 { font-size: 1.25rem; }
+
+p {
+    margin-bottom: 1.2rem; /* Margen inferior en rem para separar párrafos */
+}
+
+/* Cita destacada (Blockquote) */
+.cita-artista {
+    background-color: #f7f7f7;
+    border-left: 5px solid #000000;
+    margin: 1.5rem 0;
+    padding: 1rem 1.5rem;
+    font-style: italic;
+}
+.cita-artista cite {
+    display: block;
+    text-align: right;
+    font-weight: bold;
+    font-style: normal;
+    font-size: 0.9rem;
+}
+
+/* Estilos de listas */
+.lista-conceptos {
+    margin-left: 2rem;
+    margin-bottom: 1.5rem;
+}
+.lista-conceptos li {
+    margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   4. MENÚ DE NAVEGACIÓN (Orden estricto de pseudo-clases - Clase 4)
+   ========================================================================== */
+.encabezado-sitio {
+    text-align: center;
+    padding-bottom: 1.2rem;
+}
+
+.navegacion-principal ul {
+    list-style: none;
+    display: flex;             /* Distribución horizontal elástica */
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+    margin-bottom: 1.5rem;
+}
+
+/* Selector descendiente para los enlaces */
+.navegacion-principal ul li a {
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.95rem;
+}
+
+/* --- ORDEN REQUERIDO POR LA CÁTEDRA: LVHA --- */
+.navegacion-principal ul li a:link {
+    color: #444444; /* Enlaces no visitados */
+}
+.navegacion-principal ul li a:visited {
+    color: #666666; /* Enlaces ya visitados */
+}
+.navegacion-principal ul li a:hover {
+    color: #ffffff;
+    background-color: #000000; /* Efecto hover visual */
+}
+.navegacion-principal ul li a:active {
+    color: #ff3333; /* Estado momentáneo del clic */
+}
+
+/* Clase para la página actual */
+.navegacion-principal ul li a.activo {
+    color: #ffffff;
+    background-color: #000000;
+}
+
+/* ==========================================================================
+   5. GALERÍA ADAPTATIVA USANDO PORCENTAJES (Clase 4)
+   ========================================================================== */
+.galeria-fotos {
+    display: flex;
+    flex-wrap: wrap; /* Permite que bajen si no entran */
+    gap: 2%;         /* Separación elástica */
+    margin: 1.5rem 0;
+}
+
+.tarjeta-foto {
+    width: 49%;      /* Organiza la galería en un grid cómodo de 2x2 */
+    margin-bottom: 1rem;
+}
+
+.tarjeta-foto img {
+    width: 100%;     /* La foto se adapta por completo a su contenedor tarjeta */
+    height: auto;    /* Mantiene las proporciones originales */
+    display: block;
+    border: 1px solid #cccccc;
+}
+
+/* ==========================================================================
+   6. CONTENEDOR ELÁSTICO DE VIDEO RESPONSIVO
+   ========================================================================== */
+.contenedor-video {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Relación de aspecto estándar de YouTube (16:9) */
+    height: 0;
+    margin: 1.5rem 0;
+}
+
+.contenedor-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;  /* Video al 100% del contenedor elástico */
+    height: 100%;
+    border: 0;
+}
+
+/* ==========================================================================
+   7. PIE DE PÁGINA (Footer y Address)
+   ========================================================================== */
+.pie-sitio {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.85rem;
+    color: #555555;
+}
+
+.pie-sitio address {
+    font-style: normal; /* Le quita la cursiva por defecto del navegador */
+    margin-bottom: 0.5rem;
+}
+
+.pie-sitio address a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* DECLARACIÓN DE USO DE IA (En CSS según Práctica 10)
+  - Herramienta: Gemini.
+  - Etapas: Estructuración de cascada y modelo de cajas elástico.
+  - Resumen: Se utilizó para programar la estructura flexible con paddings en rem y anchos de imágenes basados puramente en porcentajes (%) para evitar desbordes visuales.
+*/
